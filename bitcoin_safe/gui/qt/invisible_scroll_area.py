@@ -1,6 +1,6 @@
 import uuid
 
-from PySide2.QtWidgets import QScrollArea, QWidget
+from PyQt6.QtWidgets import QScrollArea, QWidget
 
 
 class InvisibleScrollArea(QScrollArea):

@@ -1,15 +1,14 @@
 import logging
 
-from bitcoin_safe.gui.qt.util import Message, MessageType
+from bitcoin_safe.gui.qt.keystore_uis import KeyStoreUIs
 
 logger = logging.getLogger(__name__)
 
-from typing import Callable, List, Optional, Tuple
+from typing import Callable, Optional, Tuple
 
 from bitcoin_usb.address_types import get_address_types
-from PySide2.QtCore import QCoreApplication, QMargins, QObject, Signal
-from PySide2.QtGui import Qt
-from PySide2.QtWidgets import (
+from PyQt6.QtCore import QCoreApplication, QMargins, QObject, Qt, pyqtSignal
+from PyQt6.QtWidgets import (
     QComboBox,
     QDialogButtonBox,
     QGridLayout,
@@ -18,25 +17,21 @@ from PySide2.QtWidgets import (
     QLabel,
     QSizePolicy,
     QSpinBox,
-    QTabWidget,
     QVBoxLayout,
     QWidget,
 )
 
 from ...descriptors import AddressType, get_default_address_type
-from ...signals import Signal
+from ...signals import pyqtSignal
 from ...wallet import ProtoWallet, Wallet
 from .block_change_signals import BlockChangesSignals
 from .custom_edits import DescriptorEdit
-from .keystore_ui import KeyStoreUI, icon_for_label
 
 
-class WalletDescriptorUI(QObject):
-    signal_descriptor_pasted = Signal(str)
-    signal_descriptor_change_apply = Signal(str)
-    signal_qtwallet_apply_setting_changes = Signal()
-    signal_qtwallet_cancel_setting_changes = Signal()
-    signal_qtwallet_cancel_wallet_creation = Signal()
+class DescriptorUI(QObject):
+    signal_qtwallet_apply_setting_changes = pyqtSignal()
+    signal_qtwallet_cancel_setting_changes = pyqtSignal()
+    signal_qtwallet_cancel_wallet_creation = pyqtSignal()
 
     def __init__(self, protowallet: ProtoWallet, get_wallet: Optional[Callable[[], Wallet]] = None) -> None:
         super().__init__()
@@ -49,37 +44,20 @@ class WalletDescriptorUI(QObject):
         self.tab = QWidget()
         self.tab.setLayout(QVBoxLayout())
 
-        self.keystore_uis: List[KeyStoreUI] = []
-
         self.create_wallet_type_and_descriptor()
 
         with BlockChangesSignals([self.tab]):
             self.repopulate_comboBox_address_type(self.protowallet.is_multisig())
-        self.tabs_widget_signers = QTabWidget(self.tab)
-        self.tab.layout().addWidget(self.tabs_widget_signers)
 
-        self.signal_descriptor_pasted.connect(self.on_descriptor_pasted)
-        self.signal_descriptor_change_apply.connect(self.on_descriptor_change)
+        self.edit_descriptor.signal_change.connect(self.on_descriptor_change)
 
-        for i, keystore in enumerate(self.protowallet.keystores):
-            keystore_ui = KeyStoreUI(
-                keystore,
-                self.tabs_widget_signers,
-                self.protowallet.network,
-                get_address_type=self.get_address_type_from_ui,
-                label=self.protowallet.signer_name(i),
-            )
-            self.keystore_uis.append(keystore_ui)
-        self.tabs_widget_signers.setCurrentIndex(0)
+        self.keystore_uis = KeyStoreUIs(
+            get_editable_protowallet=lambda: self.protowallet,
+            get_address_type=self.get_address_type_from_ui,
+        )
+        self.tab.layout().addWidget(self.keystore_uis)
 
-        for signal in (
-            [ui.edit_xpub.input_field.textChanged for ui in self.keystore_uis]
-            + [ui.edit_fingerprint.input_field.textChanged for ui in self.keystore_uis]
-            + [ui.edit_key_origin.input_field.textChanged for ui in self.keystore_uis]
-        ):
-            signal.connect(self.ui_keystore_ui_change)
-        for ui in self.keystore_uis:
-            ui.edit_seed.input_field.textChanged.connect(self.ui_keystore_ui_change)
+        self.keystore_uis.setCurrentIndex(0)
 
         self.set_all_ui_from_protowallet()
         # diasbeling fields MUST be done after the ui is filled
@@ -87,32 +65,21 @@ class WalletDescriptorUI(QObject):
 
         self.box_button_bar = self.create_button_bar()
 
-    def ui_keystore_ui_change(self, *args):
-        logger.debug("ui_keystore_ui_change")
-        try:
-            self.set_protowallet_from_keystore_ui()
-            self.set_keystore_ui_from_protowallet()
-        except:
-            logger.warning("ui_keystore_ui_change: Invalid input")
+    def set_protowallet(self, protowallet: ProtoWallet):
+        self.protowallet = protowallet
+        self.set_all_ui_from_protowallet()
 
     def on_wallet_ui_changes(self):
         logger.debug("on_wallet_ui_changes")
         try:
-            self.set_protowallet_from_keystore_ui()
+            self.set_protowallet_from_ui()
 
             self.set_ui_descriptor()
-            self.set_keystore_ui_from_protowallet()
+            self.keystore_uis.set_keystore_ui_from_protowallet()
             self.set_wallet_ui_from_protowallet()
         except:
             logger.warning("on_wallet_ui_changes: Invalid input")
             self._set_keystore_tabs()
-
-    def on_descriptor_pasted(self, new_value):
-        try:
-            self.on_descriptor_change(new_value)
-            self.set_ui_descriptor()
-        except:
-            logger.warning("on_descriptor_pasted: Invalid input")
 
     def on_descriptor_change(self, new_value: str):
         new_value = new_value.strip().replace("\n", "")
@@ -125,79 +92,35 @@ class WalletDescriptorUI(QObject):
 
         try:
             self.set_protowallet_from_descriptor_str(new_value)
+            logger.info(f"Successfully set protwallet from descriptor {new_value}")
+
+            self.keystore_uis.set_keystore_ui_from_protowallet()
+            self.set_wallet_ui_from_protowallet()
+            self.disable_fields()
         except:
-            Message(f"Invalid descriptor {new_value}", type=MessageType.Error)
+            logger.info(f"Invalid descriptor {new_value}")
             return
 
-        self.set_wallet_ui_from_protowallet()
-        self.set_keystore_ui_from_protowallet()
-        self.disable_fields()
-
-    def on_spin_threshold_changed(self, new_value):
+    def on_spin_threshold_changed(self, new_value: int):
         self.on_wallet_ui_changes()
 
-    def on_spin_signer_changed(self, new_value):
+    def on_spin_signer_changed(self, new_value: int):
         self.repopulate_comboBox_address_type(new_value > 1)
 
         self.on_wallet_ui_changes()
 
-    def set_protowallet_from_descriptor_str(self, descriptor_str):
-        self.protowallet = ProtoWallet.from_descriptor(descriptor_str, self.protowallet.network)
+    def set_protowallet_from_descriptor_str(self, descriptor: str):
+        self.protowallet = ProtoWallet.from_descriptor(
+            self.protowallet.id, descriptor, self.protowallet.network
+        )
 
     def _set_keystore_tabs(self):
-        # add keystore_ui if necessary
-        if len(self.keystore_uis) < len(self.protowallet.keystores):
-            for i in range(len(self.keystore_uis), len(self.protowallet.keystores)):
-                self.keystore_uis.append(
-                    KeyStoreUI(
-                        self.protowallet.keystores[i],
-                        self.tabs_widget_signers,
-                        self.protowallet.network,
-                        get_address_type=self.get_address_type_from_ui,
-                        label=self.protowallet.signer_name(i),
-                    )
-                )
-        # remove keystore_ui if necessary
-        elif len(self.keystore_uis) > len(self.protowallet.keystores):
-            for i in range(len(self.protowallet.keystores), len(self.keystore_uis)):
-                self.keystore_uis[-1].remove_tab()
-                self.keystore_uis.pop()
-
-        # now make a second pass and connect point the keystore_ui.keystore correctly
-        for i, (keystore, keystore_ui) in enumerate(zip(self.protowallet.keystores, self.keystore_uis)):
-            if keystore_ui.keystore and keystore:
-                keystore_ui.keystore.from_other_keystore(keystore)
-            elif keystore:
-                keystore_ui.keystore = keystore.clone()
-            elif keystore_ui:
-                # keystore is None
-                # so don't I cant set aynthing here except the ui label
-                keystore_ui.label = self.protowallet.signer_name(i)
-            else:
-                # keystore is None
-                # so don't I cant set aynthing here except the ui label
-                pass
-
-            # set the tab title
-            index = keystore_ui.tabs.indexOf(keystore_ui.tab)
-            self.tabs_widget_signers.setTabText(index, keystore_ui.label)
-            self.tabs_widget_signers.setTabIcon(index, icon_for_label(keystore_ui.label))
+        self.keystore_uis._set_keystore_tabs()
 
         self.spin_req.setMinimum(1)
         self.spin_req.setMaximum(self.spin_signers.value())
         self.spin_signers.setMinimum(self.spin_req.value())
         self.spin_signers.setMaximum(10)
-
-    def set_keystore_ui_from_protowallet(self):
-        logger.debug(f"set_keystore_ui_from_protowallet")
-        self._set_keystore_tabs()
-        for keystore, keystore_ui in zip(self.protowallet.keystores, self.keystore_uis):
-            if not keystore:
-                continue
-            keystore_ui.set_ui_from_keystore(keystore)
-            # i have to manually call this, because the signals are blocked
-            keystore_ui.format_all_fields()
-        assert len(self.protowallet.keystores) == len(self.keystore_uis)
 
     def set_wallet_ui_from_protowallet(self):
         with BlockChangesSignals([self.tab]):
@@ -213,16 +136,16 @@ class WalletDescriptorUI(QObject):
 
             if self.spin_req.value() < self.spin_signers.value():
 
-                labels_of_recovery_signers = [f'"{keystore_ui.label}"' for keystore_ui in self.keystore_uis][
-                    self.spin_req.value() :
-                ]
+                labels_of_recovery_signers = [
+                    f'"{keystore_ui.label}"' for keystore_ui in self.keystore_uis.keystore_uis
+                ][self.spin_req.value() :]
                 self.spin_req.setToolTip(
                     f"In the chosen multisig setup, you need {self.spin_req.value()} devices (signers) to sign every outgoing transaction.\n"
                     f'In case of loss of 1 of the devices, you can recover your funds using\n {" or ".join(labels_of_recovery_signers)} and send the funds to a new wallet.'
                 )
             if self.spin_req.value() == self.spin_signers.value() != 1:
                 self.spin_req.setToolTip(
-                    f"Warning!  Choosing a multisig setup where ALL signers need to sign every transaction\n is very RISKY and does not offer ynay benefits of multisig. Recommended multisig setups are 2-of-3 or 3-of-5"
+                    f"Warning!  Choosing a multisig setup where ALL signers need to sign every transaction\n is very RISKY and does not offer any benefits of multisig. Recommended multisig setups are 2-of-3 or 3-of-5"
                 )
             if self.spin_req.value() == self.spin_signers.value() == 1:
                 self.spin_req.setToolTip(f"A single signing device can sign outgoing transactions.")
@@ -238,11 +161,11 @@ class WalletDescriptorUI(QObject):
         - descriptor ui
         """
         with BlockChangesSignals([self.tab]):
+            self.keystore_uis.set_keystore_ui_from_protowallet()
             self.set_wallet_ui_from_protowallet()
-            self.set_keystore_ui_from_protowallet()
             self.set_ui_descriptor()
 
-    def set_protowallet_from_keystore_ui(self):
+    def set_protowallet_from_ui(self):
         logger.debug("set_protowallet_from_keystore_ui")
 
         # these wallet settings must come first
@@ -252,27 +175,7 @@ class WalletDescriptorUI(QObject):
         self.protowallet.set_address_type(self.get_address_type_from_ui())
         self.protowallet.set_gap(self.get_gap_from_ui())
 
-        # and last are the keystroe uis, which can cause exceptions
-        for i, keystore_ui in enumerate(self.keystore_uis):
-            logger.debug(f"set_keystore_from_ui_values in {keystore_ui.label}")
-            ui_keystore = keystore_ui.get_ui_values_as_keystore()
-
-            keystore = self.protowallet.keystores[i]
-            if keystore is None:
-                keystore = ui_keystore
-                self.protowallet.keystores[i] = keystore
-            else:
-                keystore.from_other_keystore(ui_keystore)
-
-        for i, keystore in enumerate(self.protowallet.keystores):
-            if keystore is None:
-                continue
-            if (
-                not keystore.label
-                or keystore.label.startswith("Recovery Signer ")
-                or keystore.label.startswith("Signer ")
-            ):
-                keystore.label = self.protowallet.signer_names(self.protowallet.threshold, i)
+        self.keystore_uis.set_protowallet_from_keystore_ui()
 
     def set_combo_box_address_type_default(self):
         address_types = get_address_types(self.protowallet.is_multisig())
@@ -325,7 +228,7 @@ class WalletDescriptorUI(QObject):
             self.label_of.setDisabled(True)
             self.spin_signers.setDisabled(True)
 
-    def repopulate_comboBox_address_type(self, is_multisig):
+    def repopulate_comboBox_address_type(self, is_multisig: bool):
         with BlockChangesSignals([self.tab]):
             # Fetch the new address types
             address_types = get_address_types(is_multisig)
@@ -371,7 +274,7 @@ class WalletDescriptorUI(QObject):
 
         self.label_of = QLabel()
         self.label_of.setText("of")
-        self.label_of.setAlignment(Qt.AlignCenter)
+        self.label_of.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.spin_signers = QSpinBox()
         self.spin_signers.setMinimum(1)
@@ -385,10 +288,13 @@ class WalletDescriptorUI(QObject):
 
         # box_address_type
         self.label_address_type = QLabel()
+        self.label_address_type.setObjectName("this label")
 
         self.comboBox_address_type = QComboBox()
+        self.comboBox_address_type.setObjectName("this QComboBox")
         self.comboBox_address_type.currentIndexChanged.connect(self.on_wallet_ui_changes)
         form_wallet_type.addWidget(self.label_address_type, 2, 0)
+        form_wallet_type.setObjectName("this form_wallet_type")
         form_wallet_type.addWidget(self.comboBox_address_type, 2, 1, 1, 3)
 
         # box_gap
@@ -409,7 +315,7 @@ class WalletDescriptorUI(QObject):
 
         # now the descriptor
         groupBox_wallet_descriptor = QGroupBox()
-        groupBox_wallet_descriptor.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Minimum)
+        groupBox_wallet_descriptor.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
         # below is an example how to highlight the box
         # groupBox_wallet_descriptor.setStyleSheet("""
         # QGroupBox {
@@ -430,7 +336,7 @@ class WalletDescriptorUI(QObject):
             network=self.protowallet.network,
             get_wallet=self.get_wallet,
         )
-        self.edit_descriptor.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Minimum)
+        self.edit_descriptor.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
         self.edit_descriptor.input_field.setPlaceholderText(
             "Paste or scan your descriptor, if you restore a wallet."
         )
@@ -438,8 +344,6 @@ class WalletDescriptorUI(QObject):
         self.edit_descriptor.setToolTip(
             f'This "descriptor" contains all information to reconstruct the wallet. \nPlease back up this descriptor to be able to recover the funds!'
         )
-        self.edit_descriptor.signal_key_press.connect(self.signal_descriptor_change_apply)
-        self.edit_descriptor.signal_pasted_text.connect(self.signal_descriptor_pasted)
 
         self.horizontalLayout_4.addWidget(self.edit_descriptor)
 
@@ -462,19 +366,20 @@ class WalletDescriptorUI(QObject):
         self.label_address_type.setText(QCoreApplication.translate("tab", "Address Type", None))
         groupBox_wallet_descriptor.setTitle(QCoreApplication.translate("tab", "Wallet Descriptor", None))
 
-        # self.edit_descriptor.textChanged.connect(self.signal_descriptor_change_apply)
         self.spin_signers.valueChanged.connect(self.on_spin_signer_changed)
         self.spin_req.valueChanged.connect(self.on_spin_threshold_changed)
 
     def create_button_bar(self):
 
         # Create buttons and layout
-        self.button_box = QDialogButtonBox(QDialogButtonBox.Apply | QDialogButtonBox.Discard)
-        self.button_box.button(QDialogButtonBox.Apply).clicked.connect(
+        self.button_box = QDialogButtonBox(
+            QDialogButtonBox.StandardButton.Apply | QDialogButtonBox.StandardButton.Discard
+        )
+        self.button_box.button(QDialogButtonBox.StandardButton.Apply).clicked.connect(
             self.signal_qtwallet_apply_setting_changes.emit
         )
-        self.button_box.button(QDialogButtonBox.Discard).clicked.connect(
+        self.button_box.button(QDialogButtonBox.StandardButton.Discard).clicked.connect(
             self.signal_qtwallet_cancel_setting_changes.emit
         )
 
-        self.tab.layout().addWidget(self.button_box, 0, Qt.AlignRight)
+        self.tab.layout().addWidget(self.button_box, 0, Qt.AlignmentFlag.AlignRight)

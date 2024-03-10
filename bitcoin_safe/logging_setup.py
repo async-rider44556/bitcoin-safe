@@ -33,17 +33,7 @@ def setup_logging():
 
 
 def describe_os_version() -> str:
-    if "ANDROID_DATA" in os.environ:
-        # from kivy import utils
-        # if utils.platform != "android":
-        #    return utils.platform
-        import jnius
-
-        bv = jnius.autoclass("android.os.Build$VERSION")
-        b = jnius.autoclass("android.os.Build")
-        return "Android {} on {} {} ({})".format(bv.RELEASE, b.BRAND, b.DEVICE, b.DISPLAY)
-    else:
-        return platform.platform()
+    return platform.platform()
 
 
 def get_git_version() -> str:
