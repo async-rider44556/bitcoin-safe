@@ -21,7 +21,7 @@ jobs:
     runs-on: macos-14  # see available: https://github.com/actions/runner-images?tab=readme-ov-file#available-images
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0  # Fetch all history for all branches and tags
           ref: ${{ github.event.inputs.commitHash || github.sha }}
