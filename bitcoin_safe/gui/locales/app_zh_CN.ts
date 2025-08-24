@@ -4,7 +4,7 @@
 		<name>AbstractSignatureImporter</name>
 		<message>
 			<source>No additional signatures were added</source>
-			<translation>没有添加额外的签名  </translation>
+			<translation>没有添加额外的签名</translation>
 		</message>
 		<name>AbstractSignatureImporter</name>
 		<message>
@@ -26,17 +26,17 @@
 		<name>AddressAnalyzer</name>
 		<message>
 			<source>Invalid Address</source>
-			<translation>无效地址  </translation>
+			<translation>无效地址</translation>
 		</message>
 		<name>AddressAnalyzer</name>
 		<message>
 			<source>Missing Address</source>
-			<translation>遗失地址  </translation>
+			<translation>遗失地址</translation>
 		</message>
 		<name>AddressAnalyzer</name>
 		<message>
 			<source>Valid Address</source>
-			<translation>有效地址  </translation>
+			<translation>有效地址</translation>
 		</message>
 	</context>
 	<context>
@@ -65,7 +65,7 @@
 		<name>AddressDialog</name>
 		<message>
 			<source>Validate</source>
-			<translation>验证  </translation>
+			<translation>验证</translation>
 		</message>
 	</context>
 	<context>
@@ -193,12 +193,12 @@
 		<name>AmountAnalyzer</name>
 		<message>
 			<source>Amount too large. Please click on a sufficiently funded category on the left, or select the coins in the advanced tab</source>
-			<translation>金额过大。请在左侧点击一个资金充足的类别，或在高级选项卡中选择硬币  </translation>
+			<translation>金额过大。请在左侧点击一个资金充足的类别，或在高级选项卡中选择硬币</translation>
 		</message>
 		<name>AmountAnalyzer</name>
 		<message>
 			<source>Amount too small</source>
-			<translation>金额太小  </translation>
+			<translation>金额太小</translation>
 		</message>
 	</context>
 	<context>
@@ -234,12 +234,12 @@
 		<name>BackupSeed</name>
 		<message>
 			<source>Glue the {number} word seed onto the matching printed pdf.</source>
-			<translation>将{number}字助记词种子粘贴到匹配的打印pdf上。  </translation>
+			<translation>将{number}字助记词种子粘贴到匹配的打印pdf上。</translation>
 		</message>
 		<name>BackupSeed</name>
 		<message>
 			<source>Glue the {number} word seed onto the printed pdf.</source>
-			<translation>将{number}字助记词种子粘贴到打印的pdf上。  </translation>
+			<translation>将{number}字助记词种子粘贴到打印的pdf上。</translation>
 		</message>
 		<name>BackupSeed</name>
 		<message>
@@ -283,7 +283,7 @@
 		<name>BaseChat</name>
 		<message>
 			<source>Could not recognize {file_content} as BitcoinData</source>
-			<translation>无法识别 {file_content} 为 BitcoinData  </translation>
+			<translation>无法识别 {file_content} 为 BitcoinData</translation>
 		</message>
 	</context>
 	<context>
@@ -307,14 +307,14 @@
 		<name>BaseHardwareSignerInteractionWidget</name>
 		<message>
 			<source>Help</source>
-			<translation>帮助  </translation>
+			<translation>帮助</translation>
 		</message>
 	</context>
 	<context>
 		<name>BaseNostrSync</name>
 		<message>
 			<source>Could not recognize {file_content} as BitcoinData</source>
-			<translation>无法识别 {file_content} 为 BitcoinData  </translation>
+			<translation>无法识别 {file_content} 为 BitcoinData</translation>
 		</message>
 		<name>BaseNostrSync</name>
 		<message>
@@ -324,12 +324,12 @@
 		<name>BaseNostrSync</name>
 		<message>
 			<source>Go to {untrusted}</source>
-			<translation>前往{untrusted}  </translation>
+			<translation>前往{untrusted}</translation>
 		</message>
 		<name>BaseNostrSync</name>
 		<message>
 			<source>To complete the connection, accept my {id} request on the other device {other}.</source>
-			<translation>为了完成连接，请在另一设备{other}上接受我的{id}请求。  </translation>
+			<translation>为了完成连���，请在另一设备{other}上接受我的{id}请求。</translation>
 		</message>
 	</context>
 	<context>
@@ -376,7 +376,7 @@
 		<name>ButtonList</name>
 		<message>
 			<source>Open containing folder</source>
-			<translation>打开包含文件夹  </translation>
+			<translation>打开包含文件夹</translation>
 		</message>
 	</context>
 	<context>
@@ -409,7 +409,7 @@
 		<name>CategoryList</name>
 		<message>
 			<source>Addresses</source>
-			<translation>地址  </translation>
+			<translation>地址</translation>
 		</message>
 		<name>CategoryList</name>
 		<message>
@@ -439,7 +439,7 @@
 		<name>CategoryList</name>
 		<message>
 			<source>UTXOs</source>
-			<translation>UTXOs  </translation>
+			<translation>UTXOs</translation>
 		</message>
 	</context>
 	<context>
@@ -472,7 +472,7 @@
 		<message>
 			<source>The addresses {used_addresses}
 have transactions linking to other addresses already. Are you sure you want to change the category?</source>
-			<translation>地址 {used_addresses} 已经有与其他地址关联的交易。您确定要更改类别吗？  </translation>
+			<translation>地址 {used_addresses} 已经有与其他地址关联的交易。您确定要更改类别吗？</translation>
 		</message>
 		<name>CategoryManager</name>
 		<message>
@@ -485,7 +485,7 @@ have transactions linking to other addresses already. Are you sure you want to c
 		<name>Chat</name>
 		<message>
 			<source>You can only send only PSBTs or transactions</source>
-			<translation>您只能发送 PSBTs 或交易  </translation>
+			<translation>您只能发送 PSBTs 或交易</translation>
 		</message>
 	</context>
 	<context>
@@ -507,12 +507,12 @@ have transactions linking to other addresses already. Are you sure you want to c
 		<name>ChatGui</name>
 		<message>
 			<source>Share a PSBT</source>
-			<translation>分享一个PSBT  </translation>
+			<translation>分享一个PSBT</translation>
 		</message>
 		<name>ChatGui</name>
 		<message>
 			<source>Type your message here...</source>
-			<translation>在此输入您的消息...  </translation>
+			<translation>在此输入您的消息...</translation>
 		</message>
 	</context>
 	<context>
@@ -580,19 +580,19 @@ have transactions linking to other addresses already. Are you sure you want to c
 		<name>ColumnSankey</name>
 		<message>
 			<source>Export svg</source>
-			<translation>导出 svg  </translation>
+			<translation>导出 svg</translation>
 		</message>
 	</context>
 	<context>
 		<name>DescriptorAnalyzer</name>
 		<message>
 			<source>Invalid Descriptor</source>
-			<translation>无效描述符  </translation>
+			<translation>无效描述符</translation>
 		</message>
 		<name>DescriptorAnalyzer</name>
 		<message>
 			<source>Missing Descriptor</source>
-			<translation>缺失描述符  </translation>
+			<translation>缺失描述符</translation>
 		</message>
 	</context>
 	<context>
@@ -614,7 +614,7 @@ have transactions linking to other addresses already. Are you sure you want to c
 		<name>DescriptorEdit</name>
 		<message>
 			<source>Export</source>
-			<translation>导出  </translation>
+			<translation>导出</translation>
 		</message>
 		<name>DescriptorEdit</name>
 		<message>
@@ -639,7 +639,7 @@ have transactions linking to other addresses already. Are you sure you want to c
 		<name>DescriptorEdit</name>
 		<message>
 			<source>Please select a Multisignature wallet first</source>
-			<translation>请首先选择一个多重签名钱包  </translation>
+			<translation>请首先选择一个多重签名钱包</translation>
 		</message>
 		<name>DescriptorEdit</name>
 		<message>
@@ -689,7 +689,7 @@ Please back up this descriptor to be able to recover the funds!</source>
 		<name>DescriptorUI</name>
 		<message>
 			<source>Descriptor unchanged</source>
-			<translation>描述符未更改  </translation>
+			<translation>描述符未更改</translation>
 		</message>
 		<name>DescriptorUI</name>
 		<message>
