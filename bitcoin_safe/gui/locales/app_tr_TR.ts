@@ -388,7 +388,8 @@
                             &lt;li&gt;Bitcoin Safe supports all major hardware signers: &lt;a href="{url}"&gt;See full list&lt;/a&gt;&lt;/li&gt;                             
                         &lt;/ul&gt;
                            </source>
-			<translation>{number} donanım imzalayıcı satın alın                                                  &lt;ul&gt;                             {different_hint}                              &lt;li&gt;Bitcoin Safe tüm büyük donanım imzalayıcıları destekler: &lt;a href="{url}"&gt;Tam listeyi gör&lt;/a&gt;&lt;/li&gt;                                                      &lt;/ul&gt;</translation>
+			<translation>{number} donanım imzalayıcı satın alın                                                  &lt;ul&gt;                             {different_hint}                              &lt;li&gt;Bitcoin Safe tüm büyük donanım imzalayıcıları destekler: &lt;a href="{url}"&gt;Tam listeyi gör&lt;/a&gt;&lt;/li&gt;                                                      &lt;/ul&gt;
+                           </translation>
 		</message>
 	</context>
 	<context>
@@ -429,7 +430,7 @@
 		<name>CategoryList</name>
 		<message>
 			<source>Received </source>
-			<translation>Alındı</translation>
+			<translation>Alındı </translation>
 		</message>
 		<name>CategoryList</name>
 		<message>
@@ -1502,7 +1503,7 @@ Do you want to proceed anyway?</source>
 		<name>MainWindow</name>
 		<message>
 			<source> Please open the sender wallet to edit this transaction.</source>
-			<translation>Lütfen bu işlemi düzenlemek için gönderen cüzdanı açın.</translation>
+			<translation> Lütfen bu işlemi düzenlemek için gönderen cüzdanı açın.</translation>
 		</message>
 		<name>MainWindow</name>
 		<message>
@@ -1682,7 +1683,7 @@ Do you want to proceed anyway?</source>
 		<name>MainWindow</name>
 		<message>
 			<source>A wallet with id {name} is already open.  </source>
-			<translation>{id} kimliğine sahip bir cüzdan zaten açık.</translation>
+			<translation>{id} kimliğine sahip bir cüzdan zaten açık.  </translation>
 		</message>
 		<name>MainWindow</name>
 		<message>
@@ -2076,7 +2077,7 @@ Do you want to proceed anyway?</source>
 {responses}
 
  Do you want to proceed anyway?</source>
-			<translation>Sunucu bağlantısında hata. {responses}   Yine de devam etmek istiyor musunuz?</translation>
+			<translation>Sunucu bağlantısında hata. {responses} Yine de devam etmek istiyor musunuz?</translation>
 		</message>
 		<name>NetworkSettingsUI</name>
 		<message>
@@ -2738,7 +2739,8 @@ The serializations of both differ, which could be caused by different collected 
                     &lt;br&gt;
                     &lt;b&gt;Do NOT send large funds into the wallet, yet. Please complete all send tests first!&lt;/b&gt;   
                     </source>
-			<translation>Bu cüzdanın 1 adresine &lt;b&gt;küçük&lt;/b&gt; bir miktar ( {test_amount}'den az) gönderin.                     &lt;br&gt;&lt;br&gt;                     &lt;b&gt;Neden?&lt;/b&gt; &lt;br&gt;                     Fonları kontrol edip etmediğinizi bilmek için, cüzdandan harcama test etmeniz gerekir.                      &lt;br&gt;                     Yani, cüzdana büyük miktarda Bitcoin göndermeden önce, cüzdandan harcama yapmak ve tüm imzalayıcıları test etmek &lt;b&gt;çok önemlidir&lt;/b&gt;.                          &lt;br&gt;                     &lt;br&gt;                     &lt;b&gt;Henüz büyük fonları cüzdana göndermeyin. Lütfen önce tüm gönderim testlerini tamamlayın!&lt;/b&gt;</translation>
+			<translation>Bu cüzdanın 1 adresine &lt;b&gt;küçük&lt;/b&gt; bir miktar ( {test_amount}'den az) gönderin.                     &lt;br&gt;&lt;br&gt;                     &lt;b&gt;Neden?&lt;/b&gt; &lt;br&gt;                     Fonları kontrol edip etmediğinizi bilmek için, cüzdandan harcama test etmeniz gerekir.                      &lt;br&gt;                     Yani, cüzdana büyük miktarda Bitcoin göndermeden önce, cüzdandan harcama yapmak ve tüm imzalayıcıları test etmek &lt;b&gt;çok önemlidir&lt;/b&gt;.                          &lt;br&gt;                     &lt;br&gt;                     &lt;b&gt;Henüz büyük fonları cüzdana göndermeyin. Lütfen önce tüm gönderim testlerini tamamlayın!&lt;/b&gt;   
+                    </translation>
 		</message>
 	</context>
 	<context>
@@ -3330,7 +3332,10 @@ Signatures:
 
 
 </source>
-			<translation>İşlem {label} ait özel anahtar ile imzalandı  İmzalar: {signatures}</translation>
+			<translation>İşlem {label} ait özel anahtar ile imzalandı İmzalar: {signatures}
+
+
+</translation>
 		</message>
 	</context>
 	<context>
@@ -3371,7 +3376,7 @@ Signatures:
 {sync_key}
 
  Save it, and when you click 'import sync key', it should restore your labels from the nostr relays.</source>
-			<translation>Senkronizasyon anahtarınız:  {sync_key}   Bunu kaydedin, ve 'senkronizasyon anahtarını içe aktar' tıkladığınızda etiketleriniz nostr relaylerinden geri yüklenmelidir.</translation>
+			<translation>Senkronizasyon anahtarınız: {sync_key} Bunu kaydedin, ve 'senkronizasyon anahtarını içe aktar' tıkladığınızda etiketleriniz nostr relaylerinden geri yüklenmelidir.</translation>
 		</message>
 	</context>
 	<context>
@@ -3426,7 +3431,7 @@ otherwise you will not be able to broadcast it.</source>
 		<message>
 			<source>Please paste UTXO here in the format  txid:outpoint
 txid:outpoint</source>
-			<translation>Lütfen buraya UTXO’yu şu formatta yapıştırın  txid:outpoint txid:outpoint</translation>
+			<translation>Lütfen buraya UTXO’yu şu formatta yapıştırın txid:outpoint txid:outpoint</translation>
 		</message>
 		<name>UITx_Creator</name>
 		<message>
@@ -3463,7 +3468,7 @@ txid:outpoint</source>
 		<name>UITx_Viewer</name>
 		<message>
 			<source>Label: </source>
-			<translation>Etiket:</translation>
+			<translation>Etiket: </translation>
 		</message>
 		<name>UITx_Viewer</name>
 		<message>
@@ -3775,7 +3780,7 @@ Or you can broadcast via {url}</source>
 		<name>Wizard</name>
 		<message>
 			<source> and </source>
-			<translation>ve</translation>
+			<translation> ve </translation>
 		</message>
 		<name>Wizard</name>
 		<message>
@@ -3853,7 +3858,7 @@ Or you can broadcast via {url}</source>
 '{tx_text}'
  was done successfully. Please proceed to do the send test: 
 '{next_text}'</source>
-			<translation>'{tx_text}' test işlemi başarıyla yapıldı. Lütfen şu gönderim testine devam edin:  '{next_text}'</translation>
+			<translation>'{tx_text}' test işlemi başarıyla yapıldı. Lütfen şu gönderim testine devam edin: '{next_text}'</translation>
 		</message>
 		<name>Wizard</name>
 		<message>
@@ -4371,7 +4376,8 @@ Click here to learn more.</source>
                 3. Put each paper in a different secure location, where only you have access&lt;br/&gt;
                 4. You can put the hardware signers either a) together with the corresponding paper seed backup, or b)   each  in yet another secure  location (if available)   
                 </source>
-			<translation>1. 'Kurtarma sayfası'nı ({number} kelime) bu kağıda yapıştırın veya 12/24 kelimeyi bu kağıda kopyalayın.&lt;br/&gt;                 2. Bu kağıdı aşağıdaki çizgide katlayın &lt;br/&gt;                 3. Her kağıdı yalnızca sizin erişebileceğiniz farklı bir güvenli konuma koyun&lt;br/&gt;                 4. Donanım imzalayıcıları ya a) ilgili kağıt seed yedeğiyle birlikte, ya da b) başka bir güvenli konuma (varsa) koyabilirsiniz</translation>
+			<translation>1. 'Kurtarma sayfası'nı ({number} kelime) bu kağıda yapıştırın veya 12/24 kelimeyi bu kağıda kopyalayın.&lt;br/&gt;                 2. Bu kağıdı aşağıdaki çizgide katlayın &lt;br/&gt;                 3. Her kağıdı yalnızca sizin erişebileceğiniz farklı bir güvenli konuma koyun&lt;br/&gt;                 4. Donanım imzalayıcıları ya a) ilgili kağıt seed yedeğiyle birlikte, ya da b) başka bir güvenli konuma (varsa) koyabilirsiniz   
+                </translation>
 		</message>
 		<name>pdf</name>
 		<message>
@@ -4380,7 +4386,8 @@ Click here to learn more.</source>
                 3. Put this paper in a secure location, where only you have access&lt;br/&gt;
                 4. You can put the hardware signer either a) together with the paper seed backup, or b)   in another secure  location (if available)   
                 </source>
-			<translation>1. 'Kurtarma sayfası'nı ({number} kelime) bu kağıda yapıştırın veya 12/24 kelimeyi bu kağıda kopyalayın.&lt;br/&gt;                 2. Bu kağıdı aşağıdaki çizgide katlayın &lt;br/&gt;                 3. Bu kağıdı yalnızca sizin erişebileceğiniz güvenli bir konuma koyun&lt;br/&gt;                 4. Donanım imzalayıcıyı ya a) kağıt seed yedeğiyle birlikte, ya da b) başka bir güvenli konuma (varsa) koyabilirsiniz</translation>
+			<translation>1. 'Kurtarma sayfası'nı ({number} kelime) bu kağıda yapıştırın veya 12/24 kelimeyi bu kağıda kopyalayın.&lt;br/&gt;                 2. Bu kağıdı aşağıdaki çizgide katlayın &lt;br/&gt;                 3. Bu kağıdı yalnızca sizin erişebileceğiniz güvenli bir konuma koyun&lt;br/&gt;                 4. Donanım imzalayıcıyı ya a) kağıt seed yedeğiyle birlikte, ya da b) başka bir güvenli konuma (varsa) koyabilirsiniz   
+                </translation>
 		</message>
 		<name>pdf</name>
 		<message>
@@ -4530,7 +4537,7 @@ Click here to learn more.</source>
 			<source>Please compare and confirm the pairing code on your BitBox02:
 
 {code}</source>
-			<translation>Lütfen BitBox02’nizdeki eşleştirme kodunu karşılaştırın ve onaylayın:  {code}</translation>
+			<translation>Lütfen BitBox02’nizdeki eşleştirme kodunu karşılaştırın ve onaylayın: {code}</translation>
 		</message>
 	</context>
 	<context>
